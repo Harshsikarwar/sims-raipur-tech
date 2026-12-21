@@ -1,0 +1,482 @@
+/* ==========================================================================
+   SIMS Raipur Tech – Retro PC hero (dark + emerald)
+   Palette : ink #020a07 · forest #064e3b · emerald #10b981 · mint #34d399
+             pale mint #a7f3d0 · text #e8fff5
+   Fonts   : Archivo 900 (headlines) · Space Grotesk (body) · JetBrains Mono (screen)
+   Scroll  : --p (0 → 1) is written on .track by the component.
+   ========================================================================== */
+
+.track {
+  --p: 0;
+  --ink: #020a07;
+  --forest: #064e3b;
+  --emerald: #10b981;
+  --mint: #34d399;
+  --pale: #a7f3d0;
+  --text: #e8fff5;
+
+  position: relative;
+  height: 140vh; /* fast scroll distance while the hero is pinned */
+  background: var(--ink);
+  color: var(--text);
+  font-family: var(--font-body, "Space Grotesk", system-ui, sans-serif);
+}
+
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+}
+
+/* emerald light that grows and drifts as you scroll */
+.glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(
+      ellipse 55% 60% at calc(72% - var(--p) * 14%) calc(46% + var(--p) * 10%),
+      rgba(16, 185, 129, calc(0.22 + var(--p) * 0.3)),
+      transparent 70%
+    ),
+    radial-gradient(ellipse 40% 45% at 6% 100%, rgba(6, 78, 59, 0.55), transparent 70%);
+}
+
+/* -------------------------------- Layout ---------------------------------- */
+.inner {
+  position: relative;
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding: 3.5rem clamp(1.25rem, 4vw, 3rem) 2.5rem;
+  display: grid;
+  gap: clamp(1rem, 4vw, 3rem);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .inner {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  }
+}
+
+/* --------------------------------- Copy ----------------------------------- */
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1rem, 2.6vh, 1.7rem);
+  opacity: max(0, calc(1 - var(--p) * 2.2));
+  transform: translate3d(calc(var(--p) * -45px), 0, 0);
+  will-change: transform, opacity;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display, "Archivo", "Arial Black", system-ui, sans-serif);
+  font-weight: 900;
+  font-size: clamp(1.9rem, 3.5vw, 3.4rem);
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+}
+
+.line {
+  display: block;
+  will-change: transform;
+}
+
+.l1 {
+  color: var(--text);
+  transform: translateX(calc(var(--p) * -24px));
+}
+.l2 {
+  color: var(--mint);
+  text-shadow: 0 0 40px rgba(16, 185, 129, 0.45);
+  transform: translateX(calc(var(--p) * 24px));
+}
+/* emerald underline grows while you scroll */
+.l3 {
+  color: var(--text);
+  width: fit-content;
+  background: linear-gradient(rgba(16, 185, 129, 0.6), rgba(16, 185, 129, 0.6)) no-repeat 0 100% /
+    calc(18% + var(--p) * 82%) 0.2em;
+}
+
+.sub {
+  margin: 0;
+  max-width: 50ch;
+  font-size: clamp(1rem, 1.3vw, 1.18rem);
+  line-height: 1.65;
+  color: #9fcdb9;
+  transform: translateY(calc(var(--p) * -14px));
+}
+
+/* --------------------------------- CTA ------------------------------------ */
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.05rem 1.7rem;
+  font-weight: 800;
+  font-size: 1.02rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  color: #02150e;
+  background: linear-gradient(135deg, #6ee7b7, var(--emerald));
+  border-radius: 14px;
+  box-shadow:
+    0 0 0 1px rgba(167, 243, 208, 0.5) inset,
+    0 12px 40px rgba(16, 185, 129, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cta:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 0 0 1px rgba(167, 243, 208, 0.7) inset,
+    0 18px 56px rgba(16, 185, 129, 0.55);
+}
+
+.cta:active {
+  transform: translateY(0);
+}
+
+.cta:focus-visible {
+  outline: 3px solid var(--pale);
+  outline-offset: 4px;
+}
+
+.arrow {
+  display: inline-block;
+  font-size: 1.25em;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.cta:hover .arrow {
+  transform: translateX(5px);
+}
+
+/* ================================== PC ==================================== */
+/* .stage = scroll turn (same size, never moves toward you), .tilt = pointer tilt */
+.stage {
+  --w: min(88vw, 42svh * 1.154);
+  width: var(--w);
+  margin-inline: auto;
+  transform: perspective(1400px) rotateY(calc(-16deg + var(--p) * 32deg))
+    translateY(calc(var(--p) * -3%));
+  will-change: transform;
+}
+
+@media (min-width: 960px) {
+  .stage {
+    --w: min(46vw, 78svh * 1.154, 660px);
+  }
+}
+
+.tilt {
+  transform: perspective(1400px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 0.18s ease-out;
+}
+
+.pc {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 900 / 780;
+  container-type: inline-size; /* lets the screen text scale with the image (cqw) */
+}
+
+.pcImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+/* ------------------------- Text on the monitor glass ---------------------- */
+/* position of the CRT glass inside the image (from the SVG: x238 y98 w424 h292) */
+.screen {
+  position: absolute;
+  left: 26.44%;
+  top: 12.56%;
+  width: 47.11%;
+  height: 37.44%;
+  padding: 3.4cqw 4cqw 3cqw;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-mono, "JetBrains Mono", ui-monospace, monospace);
+  font-weight: 800;
+  color: var(--mint);
+  text-shadow: 0 0 0.7cqw rgba(52, 211, 153, 0.85);
+  overflow: hidden;
+  border-radius: 8% / 11%;
+}
+
+.cmd {
+  margin: 0;
+  font-size: 1.5cqw;
+  line-height: 1.4;
+  opacity: 0.9;
+}
+
+/* typewriter */
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 0;
+  vertical-align: bottom;
+  border-right: 0.7cqw solid var(--mint);
+  animation:
+    type 1.3s steps(17) 0.5s forwards,
+    caret 0.7s steps(1) infinite;
+}
+
+@keyframes type {
+  to {
+    width: 17ch;
+  }
+}
+@keyframes caret {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.name {
+  margin-top: 1.4cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  clip-path: inset(0 100% 0 0);
+  animation: reveal 0.9s steps(16) 1.9s forwards;
+}
+
+@keyframes reveal {
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.nameBig {
+  font-family: var(--font-display, "Archivo", "Arial Black", sans-serif);
+  font-weight: 900;
+  font-size: 8.2cqw;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #6ee7b7;
+}
+
+.nameSmall {
+  margin-top: 0.5cqw;
+  font-family: var(--font-display, "Archivo", "Arial Black", sans-serif);
+  font-weight: 900;
+  font-size: 3.7cqw;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  color: var(--mint);
+}
+
+.bar {
+  align-self: center;
+  width: 42%;
+  height: 0.5cqw;
+  margin-top: 1.3cqw;
+  background: var(--emerald);
+  box-shadow: 0 0 1.2cqw rgba(16, 185, 129, 0.9);
+}
+
+/* boot lines appear as you scroll */
+.boot {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5cqw;
+}
+
+.status {
+  display: flex;
+  align-items: flex-end;
+  font-size: 1.45cqw;
+  line-height: 1.35;
+  opacity: clamp(0, calc((var(--p) - var(--t)) * 14), 1);
+}
+
+.status i {
+  flex: 1;
+  margin: 0 0.8cqw 0.45cqw;
+  border-bottom: 0.18cqw dotted rgba(52, 211, 153, 0.5);
+}
+
+.status b {
+  color: #d1fae5;
+}
+
+/* blinking block cursor in the corner */
+.prompt {
+  position: absolute;
+  right: 4cqw;
+  bottom: 3cqw;
+  width: 1.1cqw;
+  height: 1.7cqw;
+  background: var(--mint);
+  box-shadow: 0 0 0.8cqw rgba(52, 211, 153, 0.9);
+  animation: caret2 1s steps(1) infinite;
+}
+
+@keyframes caret2 {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* CRT scanlines + rolling refresh band over the text */
+.crt {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.26) 0 0.35cqw,
+    transparent 0.35cqw 0.7cqw
+  );
+  animation: flicker 5s steps(1) infinite;
+}
+
+.crt::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 28%;
+  background: linear-gradient(180deg, transparent, rgba(110, 231, 183, 0.09), transparent);
+  animation: roll 6s linear infinite;
+}
+
+@keyframes roll {
+  to {
+    top: 110%;
+  }
+}
+
+@keyframes flicker {
+  0%,
+  92%,
+  96%,
+  100% {
+    opacity: 1;
+  }
+  94% {
+    opacity: 0.8;
+  }
+  98% {
+    opacity: 0.9;
+  }
+}
+
+/* ------------------------- Scroll cue + progress -------------------------- */
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--mint);
+  opacity: max(0, calc(1 - var(--p) * 14));
+  pointer-events: none;
+}
+
+.mouse {
+  position: relative;
+  width: 22px;
+  height: 34px;
+  border: 2px solid var(--mint);
+  border-radius: 12px;
+}
+
+.mouse i {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--mint);
+  animation: wheel 1.6s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 4px;
+  background: rgba(16, 185, 129, 0.15);
+}
+
+.progressFill {
+  width: calc(var(--p) * 100%);
+  height: 100%;
+  background: linear-gradient(90deg, var(--forest), var(--mint));
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.8);
+}
+
+/* ------------------------------ Small screens ----------------------------- */
+@media (max-width: 959px) {
+  .inner {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+  }
+  .l1,
+  .l2,
+  .l3 {
+    transform: none;
+  }
+}
+
+/* ---------------------------- Reduced motion ------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .dot,
+  .typed,
+  .prompt,
+  .crt,
+  .crt::after,
+  .mouse i {
+    animation: none;
+  }
+  .typed {
+    width: 17ch;
+    border-right-color: transparent;
+  }
+  .name {
+    animation: none;
+    clip-path: none;
+  }
+  .tilt {
+    transition: none;
+  }
+}

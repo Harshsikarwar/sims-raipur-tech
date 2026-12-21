@@ -1,0 +1,473 @@
+
+.footer {
+  --ink: #020a07;
+  --panel: #07140f;
+  --panel-raised: #0a1d15;
+  --emerald: #10b981;
+  --mint: #34d399;
+  --pale: #a7f3d0;
+  --text: #e8fff5;
+  --muted: #9fcdb9;
+  --line: rgba(167, 243, 208, 0.14);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 85px 0 25px;
+  color: var(--text);
+  background:
+    radial-gradient(
+      ellipse at 78% 0%,
+      rgba(16, 185, 129, 0.11),
+      transparent 40%
+    ),
+    linear-gradient(
+      180deg,
+      #04110c 0%,
+      #020a07 100%
+    );
+  border-top: 1px solid rgba(52, 211, 153, 0.16);
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.42'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+.footerGlow {
+  position: absolute;
+  z-index: -1;
+  top: -260px;
+  right: -160px;
+  width: 580px;
+  height: 580px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.08);
+  filter: blur(110px);
+  pointer-events: none;
+}
+
+.container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+/* MAIN FOOTER */
+
+.footerMain {
+  display: grid;
+  grid-template-columns: 1.5fr 0.8fr 1.2fr;
+  gap: 65px;
+  padding-bottom: 65px;
+}
+
+/* BRAND */
+
+.brandColumn {
+  max-width: 390px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  text-decoration: none;
+}
+
+.brandMark {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  color: #020a07;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  font-size: 1.6rem;
+  font-weight: 950;
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+}
+
+.brandText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  color: var(--text);
+}
+
+.brandText strong {
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: -0.06em;
+}
+
+.brandText small {
+  color: var(--mint);
+  font-size: 0.69rem;
+  font-weight: 850;
+  letter-spacing: 0.2em;
+}
+
+.brandDescription {
+  max-width: 370px;
+  margin: 25px 0 20px;
+  color: var(--muted);
+  font-size: 0.91rem;
+  font-weight: 550;
+  line-height: 1.9;
+}
+
+.brandTagline {
+  display: inline-block;
+  color: var(--mint);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+}
+
+/* FOOTER LINKS */
+
+.linkColumn h3,
+.contactColumn h3 {
+  margin: 5px 0 27px;
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.linkColumn ul {
+  display: flex;
+  flex-direction: column;
+  gap: 17px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.linkColumn li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition:
+    color 0.3s ease,
+    transform 0.3s ease;
+}
+
+.linkArrow {
+  color: var(--emerald);
+  font-size: 0.8rem;
+  transition: transform 0.3s ease;
+}
+
+.linkColumn li a:hover {
+  color: var(--mint);
+  transform: translateX(4px);
+}
+
+.linkColumn li a:hover .linkArrow {
+  transform: translate(2px, -2px);
+}
+
+/* CONTACT */
+
+.contactColumn {
+  min-width: 0;
+}
+
+.contactItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 23px;
+}
+
+.contactIcon {
+  width: 39px;
+  height: 39px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 11px;
+  color: var(--mint);
+  background: rgba(16, 185, 129, 0.08);
+  font-size: 1rem;
+  font-weight: 850;
+}
+
+.contactItem > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.contactItem > div > span {
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.contactItem a,
+.contactItem p {
+  margin: 0;
+  color: var(--text);
+  font-size: 0.87rem;
+  font-weight: 750;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.contactItem a:hover {
+  color: var(--mint);
+}
+
+/* APPLICATION CTA */
+
+.ctaSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+  padding: 35px 40px;
+  margin-bottom: 35px;
+  border: 1px solid rgba(52, 211, 153, 0.22);
+  border-radius: 18px;
+  background:
+    radial-gradient(
+      ellipse at 90% 50%,
+      rgba(16, 185, 129, 0.15),
+      transparent 50%
+    ),
+    linear-gradient(120deg, #0a1d15, #07140f);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.ctaContent {
+  max-width: 650px;
+}
+
+.ctaEyebrow {
+  color: var(--mint);
+  font-size: 0.7rem;
+  font-weight: 900;
+  letter-spacing: 0.17em;
+}
+
+.ctaContent h2 {
+  margin: 11px 0 10px;
+  color: var(--text);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  line-height: 1.25;
+  font-weight: 950;
+  letter-spacing: -0.05em;
+}
+
+.ctaContent h2 span {
+  color: var(--mint);
+}
+
+.ctaContent p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 550;
+  line-height: 1.7;
+}
+
+.ctaButton {
+  min-width: 195px;
+  flex-shrink: 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  padding: 15px 20px;
+  border-radius: 10px;
+  color: #020a07;
+  background: var(--mint);
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-decoration: none;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.ctaButton span {
+  font-size: 1.1rem;
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-5px);
+  background: #6ee7b7;
+  box-shadow: 0 12px 28px rgba(16, 185, 129, 0.22);
+}
+
+.ctaButton:hover span {
+  transform: translate(3px, -3px);
+}
+
+/* BOTTOM BAR */
+
+.footerBottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding-top: 25px;
+  border-top: 1px solid var(--line);
+}
+
+.footerBottom p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.bottomLinks {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 23px;
+}
+
+.bottomLinks a,
+.backToTop {
+  color: var(--muted);
+  font-size: 0.79rem;
+  font-weight: 650;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.bottomLinks a:hover,
+.backToTop:hover {
+  color: var(--mint);
+}
+
+.backToTop {
+  color: var(--mint);
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+  .footerMain {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+  }
+
+  .brandColumn {
+    grid-column: span 2;
+    max-width: 550px;
+  }
+
+  .ctaSection {
+    padding: 30px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .footer {
+    padding: 60px 0 22px;
+  }
+
+  .container {
+    width: calc(100% - 36px);
+  }
+
+  .footerMain {
+    grid-template-columns: 1fr 1fr;
+    gap: 38px 20px;
+    padding-bottom: 40px;
+  }
+
+  .brandColumn {
+    grid-column: span 2;
+  }
+
+  .brandDescription {
+    font-size: 0.86rem;
+  }
+
+  .contactColumn {
+    grid-column: span 2;
+  }
+
+  .ctaSection {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 22px;
+    padding: 26px 22px;
+    margin-bottom: 28px;
+  }
+
+  .ctaButton {
+    width: 100%;
+  }
+
+  .footerBottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 17px;
+  }
+
+  .bottomLinks {
+    gap: 17px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .container {
+    width: calc(100% - 28px);
+  }
+
+  .footerMain {
+    gap: 32px 14px;
+  }
+
+  .linkColumn li a {
+    font-size: 0.78rem;
+  }
+
+  .bottomLinks {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .footer *,
+  .footer *::before,
+  .footer *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
