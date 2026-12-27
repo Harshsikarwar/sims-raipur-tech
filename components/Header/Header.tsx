@@ -30,17 +30,17 @@ const NAV: NavItem[] = [
   {
     label: "Internship Programs",
     description: "Paid and unpaid categories",
-    href: "#internship-programs",
+    href: "/#internship-programs",
   },
   {
     label: "Eligibility",
     description: "Qualifications and requirements",
-    href: "#eligibility",
+    href: "/#eligibility",
   },
   {
     label: "Training",
     description: "Skills, practical learning and guidance",
-    href: "#training",
+    href: "/#training",
   },
   {
     label: "Apply Now",
@@ -51,12 +51,12 @@ const NAV: NavItem[] = [
   {
     label: "About Us",
     description: "SIMS background and training providers",
-    href: "#about",
+    href: "/#about",
   },
   {
     label: "Contact",
     description: "Address, phone, email and location",
-    href: "#contact",
+    href: "/#contact",
   },
 ];
 

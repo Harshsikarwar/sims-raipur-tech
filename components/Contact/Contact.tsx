@@ -1,6 +1,10 @@
 "use client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
+import {
+  sendContactEmail,
+  type ContactFormState,
+} from "../../app/actions/contact";
 import styles from "./Contact.module.css";
 
 const CONTACT_EMAIL = "your-email@example.com"; // Replace with official SIMS email
@@ -16,6 +20,8 @@ export default function Contact() {
     subject: "",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [status, setStatus] = useState<ContactFormState | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -46,31 +52,32 @@ export default function Contact() {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsSubmitting(true);
+    setStatus(null);
 
-    const subject = encodeURIComponent(
-      form.subject || "Website enquiry - SIMS Raipur"
-    );
+    try {
+      const result = await sendContactEmail(form);
+      setStatus(result);
 
-    const body = encodeURIComponent(
-      `Hello SIMS Team,
-
-I would like to get in touch with you.
-
-Name: ${form.name}
-Email: ${form.email}
-Phone: ${form.phone || "Not provided"}
-Subject: ${form.subject || "General enquiry"}
-
-Message:
-${form.message}
-
-Regards,
-${form.name}`
-    );
-
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+      if (result.success) {
+        setForm({
+          name: "",
+          email: "",
+          phone: "",
+          subject: "",
+          message: "",
+        });
+      }
+    } catch {
+      setStatus({
+        success: false,
+        message: "An unexpected error occurred. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -242,17 +249,28 @@ ${form.name}`
                 />
               </div>
 
-              <button type="submit" className={styles.submitButton}>
-                <span>Send Message</span>
+              <button
+                type="submit"
+                className={styles.submitButton}
+                disabled={isSubmitting}
+              >
+                <span>{isSubmitting ? "Sending..." : "Send Message"}</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14M13 5l7 7-7 7" />
                 </svg>
               </button>
 
-              <p className={styles.formNote}>
-                Your email application will open with your message ready to
-                send.
-              </p>
+              {status && (
+                <p
+                  className={styles.formNote}
+                  role="status"
+                  style={{
+                    color: status.success ? "#16a34a" : "#dc2626",
+                  }}
+                >
+                  {status.message}
+                </p>
+              )}
             </form>
           </div>
         </div>

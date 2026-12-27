@@ -34,7 +34,7 @@ export default function Training({ images = {}, trainerImages = {} }: TrainingPr
       title: "Learn with expert guidance.",
       description:
         "Get guidance from experienced trainers as you learn and work on your chosen technical post and skill.",
-      image: images.expertGuidance,
+      image: images.expertGuidance ?? "/images/Internship_guidance.png",
       imageAlt: "Trainer guiding students during a technical training session",
       layout: "large",
     },
@@ -44,7 +44,7 @@ export default function Training({ images = {}, trainerImages = {} }: TrainingPr
       title: "Connect learning with practice.",
       description:
         "Apply the academic knowledge you have gained to practical work in a working environment.",
-      image: images.practicalLearning,
+      image: images.practicalLearning ?? "/images/academic_knowledge.png",
       imageAlt: "Students applying their technical knowledge during training",
       layout: "tall",
     },
@@ -54,7 +54,7 @@ export default function Training({ images = {}, trainerImages = {} }: TrainingPr
       title: "Strengthen your technical foundation.",
       description:
         "Build confidence in the fundamentals of your chosen post and skill with support from trainers.",
-      image: images.technicalFundamentals,
+      image: images.technicalFundamentals ?? "/images/Person_interviewing.png",
       imageAlt: "Close-up of a student learning technical concepts on a computer",
       layout: "wide",
     },
@@ -64,7 +64,7 @@ export default function Training({ images = {}, trainerImages = {} }: TrainingPr
       title: "Build habits for the workplace.",
       description:
         "Develop professional habits such as punctuality, regular attendance and responsibility.",
-      image: images.professionalGrowth,
+      image: images.professionalGrowth ?? "/images/Building_workplace.png",
       imageAlt: "Students collaborating in a professional training environment",
       layout: "standard",
     },

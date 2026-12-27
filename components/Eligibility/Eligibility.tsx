@@ -154,7 +154,7 @@ export default function Eligibility() {
                 <div className={styles.visualFrame}>
                   <Image
                     className={styles.visualImage}
-                    src="/images/internship-3d.png"
+                    src="/images/Eligibility.png"
                     alt="A trainer guiding two students as they work together on a laptop"
                     fill
                     sizes="(max-width: 760px) 92vw, 48vw"
@@ -165,7 +165,7 @@ export default function Eligibility() {
                 <div className={styles.visualFrame}>
                   <Image
                     className={styles.visualImage}
-                    src="/images/internship-3d.png"
+                    src="/images/Eligibility.png"
                     alt=""
                     fill
                     sizes="(max-width: 760px) 92vw, 48vw"

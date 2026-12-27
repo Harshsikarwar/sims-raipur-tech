@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { submitApplication } from "../../app/actions/apply";
 import "./apply.css";
 
 type ApplicationData = {
@@ -136,14 +137,9 @@ export default function ApplyPage() {
         }
       });
 
-      const response = await fetch("/api/apply", {
-        method: "POST",
-        body: formData,
-      });
+      const result = await submitApplication(formData);
 
-      const result = await response.json();
-
-      if (!response.ok) {
+      if (!result.success) {
         throw new Error(result.error || "Unable to submit your application.");
       }
 
