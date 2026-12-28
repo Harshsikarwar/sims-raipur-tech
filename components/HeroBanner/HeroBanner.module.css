@@ -447,9 +447,21 @@
 
 /* ------------------------------ Small screens ----------------------------- */
 @media (max-width: 959px) {
+  .track {
+    height: auto;
+  }
+  .sticky {
+    position: relative;
+    height: auto;
+    min-height: 100svh;
+    align-items: start;
+  }
   .inner {
-    padding-top: 2.5rem;
+    padding-top: 6rem;
     padding-bottom: 3rem;
+  }
+  .hint {
+    display: none;
   }
   .l1,
   .l2,

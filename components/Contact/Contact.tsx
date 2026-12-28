@@ -7,7 +7,7 @@ import {
 } from "../../app/actions/contact";
 import styles from "./Contact.module.css";
 
-const CONTACT_EMAIL = "your-email@example.com"; // Replace with official SIMS email
+const CONTACT_EMAIL = "pnishad1210@gmail.com";
 const ADDRESS = "GE Road, Choubey Colony, Raipur, Chhattisgarh";
 
 export default function Contact() {
