@@ -32,9 +32,9 @@ async function appendApplicationToGoogleSheet(row: string[]): Promise<void> {
   const sheetId = process.env.GOOGLE_SHEET_ID;
   const clientEmail = process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL;
   const privateKey = process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n");
-  const range = process.env.GOOGLE_SHEET_RANGE || "Sheet1!A:P";
+  const range = process.env.GOOGLE_SHEET_RANGE;
 
-  if (!sheetId || !clientEmail || !privateKey) {
+  if (!sheetId || !clientEmail || !privateKey || !range) {
     console.warn(
       "Google Sheets credentials not configured; skipping sheet append."
     );
