@@ -6,7 +6,7 @@ import type { CSSProperties, PointerEvent } from "react";
 import styles from "./InternshipProgram.module.css";
 
 type InternshipProgramProps = {
-  /** Destination for the application buttons. Defaults to the #apply section. */
+  /** Destination for the application buttons. Defaults to the /apply page. */
   applyHref?: string;
 };
 
@@ -59,7 +59,7 @@ function resetTilt(event: PointerEvent<HTMLElement>) {
 }
 
 export default function InternshipProgram({
-  applyHref = "#apply",
+  applyHref = "/apply",
 }: InternshipProgramProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [isMobile, setIsMobile] = useState(false);

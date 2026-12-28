@@ -5,7 +5,6 @@ import type { CSSProperties, PointerEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Archivo, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import GoldenBrandLockup from "@/components/GoldenBrandLockup/GoldenBrandLockup";
 import styles from "./HeroBanner.module.css";
 
 const display = Archivo({
@@ -120,7 +119,7 @@ export default function HeroBanner({
         <div className={styles.inner}>
           {/* ------------------------------ Copy ------------------------------ */}
           <div className={styles.copy}>
-            <GoldenBrandLockup logoSrc={logoSrc} />
+            <div className={styles.brandWordmark}>SIMS RAIPUR TECH</div>
 
             <h1 id="sims-hero-title" className={styles.title}>
               <span className={`${styles.line} ${styles.l1}`}>Building Skills.</span>
