@@ -105,7 +105,7 @@ export default function InternshipProgram({
   };
 
   return (
-    <section className={styles.section} aria-labelledby="internship-program-title" id="#internship-programs">
+    <section className={styles.section} aria-labelledby="internship-program-title" id="internship-programs">
       <div className={styles.backgroundGrid} aria-hidden="true" />
       <div className={styles.ambientGlow} aria-hidden="true" />
 

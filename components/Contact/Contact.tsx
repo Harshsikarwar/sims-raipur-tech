@@ -81,7 +81,7 @@ export default function Contact() {
   };
 
   return (
-    <section className={styles.contact} ref={sectionRef}>
+    <section className={styles.contact} ref={sectionRef} id="contact">
       <div className={styles.backgroundGrid} />
       <div className={styles.ambientGlow} />
 

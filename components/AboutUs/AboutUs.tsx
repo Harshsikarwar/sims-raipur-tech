@@ -286,7 +286,7 @@ export default function AboutUs() {
   ));
 
   return (
-    <section className={styles.about}>
+    <section className={styles.about} id="about">
       <div className={styles.backgroundGrid} aria-hidden="true" />
       <div className={styles.ambientGlow} aria-hidden="true" />
 

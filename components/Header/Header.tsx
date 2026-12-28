@@ -74,6 +74,23 @@ export default function Header({ items = NAV, logoSrc = "/images/sims-logo.jpg" 
   const isActive = (href: string) =>
     pathname === href || pathname.startsWith(`${href}/`);
 
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) => {
+    setOpen(false);
+
+    if (href.startsWith("/#") && pathname === "/") {
+      const targetId = href.slice(2);
+      const target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        window.history.pushState(null, "", href);
+      }
+    }
+  };
+
   // compact + glass style once the page is scrolled
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -136,6 +153,7 @@ export default function Header({ items = NAV, logoSrc = "/images/sims-logo.jpg" 
                 <li key={item.href} className={styles.item}>
                   <Link
                     href={item.href}
+                    onClick={(e) => handleNavClick(e, item.href)}
                     aria-describedby={tipId}
                     aria-current={isActive(item.href) ? "page" : undefined}
                     className={[
@@ -189,6 +207,7 @@ export default function Header({ items = NAV, logoSrc = "/images/sims-logo.jpg" 
             >
               <Link
                 href={item.href}
+                onClick={(e) => handleNavClick(e, item.href)}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 className={[
                   styles.sheetLink,
