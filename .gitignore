@@ -46,6 +46,7 @@ next-env.d.ts
 
 # Google service account key
 sims-raipur-tech-*.json
+enhanced-bonito-*.json
 
 # Netlify
 .netlify/
